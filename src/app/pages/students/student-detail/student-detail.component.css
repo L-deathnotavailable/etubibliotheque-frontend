@@ -1,0 +1,7 @@
+.detail-page { margin: 0 auto; max-width: 700px; padding: 32px 24px; }
+.loading { display: flex; justify-content: center; padding: 48px; }
+mat-card { margin-top: 20px; }
+dl { display: grid; grid-template-columns: 170px 1fr; gap: 12px; margin-top: 24px; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+.error-message { background: #fdecea; border-radius: 4px; color: #b3261e; padding: 12px; }

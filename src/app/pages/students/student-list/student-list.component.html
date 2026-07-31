@@ -1,0 +1,61 @@
+<main class="page-container">
+  <header class="page-header">
+    <div>
+      <a mat-button routerLink="/">Accueil</a>
+      <h1>Étudiants</h1>
+    </div>
+    <a mat-flat-button color="primary" routerLink="/students/new">
+      Ajouter un étudiant
+    </a>
+  </header>
+
+  @if (successMessage) {
+    <p class="success-message" role="status">{{ successMessage }}</p>
+  }
+  @if (errorMessage) {
+    <p class="error-message" role="alert">{{ errorMessage }}</p>
+    <button mat-button type="button" (click)="loadStudents()">Réessayer</button>
+  }
+
+  @if (loading) {
+    <div class="loading"><mat-spinner diameter="42"></mat-spinner></div>
+  } @else if (!errorMessage && students.length === 0) {
+    <mat-card>
+      <mat-card-content>Aucun étudiant n’est enregistré.</mat-card-content>
+    </mat-card>
+  } @else if (students.length > 0) {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Date de naissance</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of students; track student.id) {
+            <tr>
+              <td>{{ student.firstName }} {{ student.lastName }}</td>
+              <td>{{ student.email }}</td>
+              <td>{{ student.birthDate | date:'dd/MM/yyyy' }}</td>
+              <td class="actions">
+                <a mat-button [routerLink]="['/students', student.id]">Détail</a>
+                <a mat-button [routerLink]="['/students', student.id, 'edit']">Modifier</a>
+                <button
+                  mat-button
+                  type="button"
+                  [disabled]="deletingId === student.id"
+                  (click)="deleteStudent(student)"
+                >
+                  {{ deletingId === student.id ? 'Suppression…' : 'Supprimer' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</main>

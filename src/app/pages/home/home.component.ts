@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MaterialModule } from '../../shared/material.module';
 import { TokenStorageService } from '../../core/service/token-storage.service';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [MaterialModule],
+  imports: [MaterialModule, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

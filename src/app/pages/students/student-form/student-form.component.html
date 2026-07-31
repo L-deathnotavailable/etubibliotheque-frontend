@@ -1,0 +1,60 @@
+<main class="form-page">
+  <a mat-button routerLink="/students">← Retour à la liste</a>
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ editing ? 'Modifier l’étudiant' : 'Ajouter un étudiant' }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (loading) {
+        <div class="loading"><mat-spinner diameter="42"></mat-spinner></div>
+      } @else {
+        <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+          <mat-form-field appearance="outline">
+            <mat-label>Prénom</mat-label>
+            <input matInput type="text" formControlName="firstName" />
+            @if (submitted && form['firstName'].hasError('required')) {
+              <mat-error>Le prénom est obligatoire.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Nom</mat-label>
+            <input matInput type="text" formControlName="lastName" />
+            @if (submitted && form['lastName'].hasError('required')) {
+              <mat-error>Le nom est obligatoire.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" />
+            @if (submitted && form['email'].hasError('required')) {
+              <mat-error>L’email est obligatoire.</mat-error>
+            } @else if (submitted && form['email'].hasError('email')) {
+              <mat-error>Le format de l’email est invalide.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Date de naissance</mat-label>
+            <input matInput type="date" formControlName="birthDate" />
+            @if (submitted && form['birthDate'].hasError('required')) {
+              <mat-error>La date de naissance est obligatoire.</mat-error>
+            }
+          </mat-form-field>
+
+          @if (errorMessage) {
+            <p class="error-message" role="alert">{{ errorMessage }}</p>
+          }
+
+          <div class="form-actions">
+            <a mat-button routerLink="/students">Annuler</a>
+            <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+              {{ saving ? 'Enregistrement…' : 'Enregistrer' }}
+            </button>
+          </div>
+        </form>
+      }
+    </mat-card-content>
+  </mat-card>
+</main>

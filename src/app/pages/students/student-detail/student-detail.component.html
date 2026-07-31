@@ -1,0 +1,30 @@
+<main class="detail-page">
+  <a mat-button routerLink="/students">← Retour à la liste</a>
+
+  @if (loading) {
+    <div class="loading"><mat-spinner diameter="42"></mat-spinner></div>
+  } @else if (errorMessage) {
+    <p class="error-message" role="alert">{{ errorMessage }}</p>
+  } @else if (student) {
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{ student.firstName }} {{ student.lastName }}</mat-card-title>
+        <mat-card-subtitle>Étudiant n° {{ student.id }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <dl>
+          <dt>Email</dt><dd>{{ student.email }}</dd>
+          <dt>Date de naissance</dt><dd>{{ student.birthDate | date:'dd/MM/yyyy' }}</dd>
+          <dt>Créé le</dt><dd>{{ student.createdAt | date:'dd/MM/yyyy HH:mm' }}</dd>
+          <dt>Modifié le</dt><dd>{{ student.updatedAt | date:'dd/MM/yyyy HH:mm' }}</dd>
+        </dl>
+      </mat-card-content>
+      <mat-card-actions align="end">
+        <a mat-button [routerLink]="['/students', student.id, 'edit']">Modifier</a>
+        <button mat-button type="button" [disabled]="deleting" (click)="deleteStudent()">
+          {{ deleting ? 'Suppression…' : 'Supprimer' }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  }
+</main>
