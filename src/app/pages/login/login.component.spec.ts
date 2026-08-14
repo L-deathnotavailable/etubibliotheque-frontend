@@ -76,4 +76,26 @@ describe('LoginComponent', () => {
 
     expect(component.errorMessage).toBe('Login ou mot de passe incorrect.');
   });
+
+  it('should redirect an already authenticated user', () => {
+    jest.spyOn(router, 'navigate').mockResolvedValue(true);
+    tokenStorage.isAuthenticated.mockReturnValue(true);
+
+    component.ngOnInit();
+
+    expect(router.navigate).toHaveBeenCalledWith(['/']);
+  });
+
+  it('should display an availability error for another server failure', () => {
+    userService.login.mockReturnValue(throwError(() => ({ status: 500 })));
+    component.loginForm.setValue({
+      login: 'john.doe',
+      password: 'Password123!'
+    });
+
+    component.onSubmit();
+
+    expect(component.errorMessage).toContain('indisponible');
+    expect(component.loading).toBe(false);
+  });
 });

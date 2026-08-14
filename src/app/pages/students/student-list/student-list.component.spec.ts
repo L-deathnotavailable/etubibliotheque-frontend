@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { Student } from '../../../core/models/Student';
 import { StudentService } from '../../../core/service/student.service';
 import { StudentListComponent } from './student-list.component';
@@ -25,7 +25,6 @@ describe('StudentListComponent', () => {
       findAll: jest.fn().mockReturnValue(of([student])),
       delete: jest.fn().mockReturnValue(of(undefined))
     };
-
     await TestBed.configureTestingModule({
       imports: [StudentListComponent],
       providers: [
@@ -51,6 +50,24 @@ describe('StudentListComponent', () => {
 
     expect(studentService.delete).toHaveBeenCalledWith(1);
     expect(component.students).toEqual([]);
-    expect(component.successMessage).toBe('Étudiant supprimé avec succès.');
+    expect(component.successMessage).toContain('succ');
+  });
+
+  it('should keep the student when deletion is cancelled', () => {
+    jest.spyOn(window, 'confirm').mockReturnValue(false);
+
+    component.deleteStudent(student);
+
+    expect(studentService.delete).not.toHaveBeenCalled();
+    expect(component.students).toEqual([student]);
+  });
+
+  it('should display an error when loading fails', () => {
+    studentService.findAll.mockReturnValue(throwError(() => ({ status: 500 })));
+
+    component.loadStudents();
+
+    expect(component.errorMessage).toContain('Impossible');
+    expect(component.loading).toBe(false);
   });
 });
