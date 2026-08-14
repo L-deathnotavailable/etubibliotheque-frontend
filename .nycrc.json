@@ -1,0 +1,27 @@
+{
+  "all": false,
+  "exclude-after-remap": true,
+  "include": [
+    "**/src/app/app.component.ts",
+    "**/src/app/core/service/**/*.service.ts",
+    "**/src/app/core/guard/**/*.ts",
+    "**/src/app/core/interceptor/**/*.ts",
+    "**/src/app/core/utils/**/*.ts",
+    "**/src/app/pages/**/*.component.ts"
+  ],
+  "exclude": [
+    "**/*.spec.ts"
+  ],
+  "reporter": [
+    "html",
+    "text-summary",
+    "lcov"
+  ],
+  "check-coverage": true,
+  "lines": 80,
+  "statements": 80,
+  "functions": 80,
+  "branches": 80,
+  "report-dir": "coverage-e2e",
+  "temp-dir": ".nyc_output"
+}

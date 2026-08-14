@@ -33,6 +33,10 @@ yarn-error.log
 .sass-cache/
 /connect.lock
 /coverage
+/coverage-e2e
+/.nyc_output
+/cypress/screenshots
+/cypress/videos
 /libpeerconnection.log
 testem.log
 /typings
