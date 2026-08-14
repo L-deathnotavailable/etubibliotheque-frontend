@@ -1,59 +1,104 @@
-# EtudiantFrontend
+# EduBibliothèque — Front-end
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.16.
+Interface Angular de l'application EduBibliothèque. Elle permet de créer un compte, de se connecter et de gérer les étudiants de la bibliothèque depuis des écrans protégés.
 
-## Development server
+## Technologies
 
-To start a local development server, run:
+- Angular 19 et TypeScript
+- Angular Router, Reactive Forms et Angular Material
+- Jest pour les tests unitaires et d'intégration
+- Cypress pour les tests end-to-end (E2E)
+- Istanbul/NYC pour la couverture E2E
 
-```bash
-ng serve
+## Prérequis
+
+- Node.js avec npm
+- Le back-end EduBibliothèque lancé sur `http://localhost:8080` pour utiliser réellement l'application
+
+## Installation
+
+Depuis la racine du projet :
+
+```powershell
+npm ci
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Lancement
 
-## Code scaffolding
+1. Démarrer le back-end sur le port `8080`.
+2. Lancer le front-end :
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```powershell
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+3. Ouvrir `http://localhost:4200`.
 
-```bash
-ng generate --help
+En développement, `proxy.conf.json` transmet automatiquement les appels `/api` au back-end sur `http://localhost:8080`.
+
+## Écrans disponibles
+
+| Route | Écran | Accès |
+|---|---|---|
+| `/register` | Création d'un compte | Public |
+| `/login` | Connexion | Public |
+| `/` | Accueil | Authentifié |
+| `/students` | Liste des étudiants | Authentifié |
+| `/students/new` | Ajout d'un étudiant | Authentifié |
+| `/students/:id` | Détail d'un étudiant | Authentifié |
+| `/students/:id/edit` | Modification d'un étudiant | Authentifié |
+
+Après une connexion réussie, le token JWT est conservé par le navigateur. Un interceptor ajoute automatiquement l'en-tête `Authorization: Bearer <token>` aux appels protégés.
+
+Un guard empêche l'accès aux écrans des étudiants lorsqu'aucun token n'est présent et redirige alors l'utilisateur vers `/login`.
+
+## Organisation principale
+
+- `src/app/pages` : composants correspondant aux écrans ;
+- `src/app/core/models` : modèles TypeScript alignés avec les DTO du back-end ;
+- `src/app/core/service` : appels HTTP et gestion du token ;
+- `src/app/core/guard` : protection des routes privées ;
+- `src/app/core/interceptor` : ajout du JWT aux requêtes ;
+- `cypress/e2e` : parcours E2E d'authentification et de gestion des étudiants.
+
+## Tests Jest
+
+Lancer tous les tests unitaires et d'intégration :
+
+```powershell
+npm test
 ```
 
-## Building
+Lancer Jest en mode surveillance pendant le développement :
 
-To build the project run:
-
-```bash
-ng build
+```powershell
+npm run test:watch
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+La configuration impose un minimum de 80 % pour les lignes, déclarations, fonctions et branches. Le rapport HTML est généré dans `coverage/index.html`.
 
-## Running unit tests
+## Tests Cypress E2E
 
-To execute unit tests with the [Jest](https://jestjs.io/) test runner, use the following command:
+Les tests E2E simulent un utilisateur dans le navigateur et mockent les appels API avec `cy.intercept()`. Ils peuvent donc être exécutés sans lancer le back-end.
 
-```bash
-jest
+Exécuter toute la chaîne E2E avec génération et contrôle de la couverture :
+
+```powershell
+npm run e2e
 ```
 
-## Running end-to-end tests
+Cette commande construit une version instrumentée de l'application, démarre un serveur temporaire, lance Cypress puis vérifie le seuil de couverture. Le rapport est disponible dans `coverage-e2e/index.html`.
 
-For end-to-end (e2e) testing, run:
+Pour ouvrir l'interface interactive de Cypress sur une application déjà accessible :
 
-```bash
-ng e2e
+```powershell
+npm run e2e:open
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Construction de production
 
-## Additional Resources
+```powershell
+npm run build
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Les fichiers générés sont placés dans `dist/etudiant-frontend`.
